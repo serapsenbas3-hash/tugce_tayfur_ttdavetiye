@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuğçe & Tayfur | Düğün Davetiyesi</title>
+  <meta name="description" content="Tuğçe & Tayfur düğün davetiyesi" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Sistem yazı tipleri kullanılacak; özel font gerekmiyor -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 1. Sayfa -->
+  <section id="sayfa1" class="sayfa sayfa1">
+    <div class="overlay acik"></div>
+    <div class="icerik">
+      <h1 class="isimler"><span class="bold-italic">Tuğçe <span class="ampersand">&amp;</span> Tayfur</span></h1>
+      <p class="metin italik">
+        Bir ömür boyu sürecek beraberliğimize ilk adımı atarken siz değerli dostlarımızı aramızda görmekten mutluluk duyarız.
+      </p>
+      <p class="aile italik monospace-space">
+        Elif–Vural ŞENBAŞ          Suna-Turhan TATAR
+      </p>
+      <div class="kaydir">
+        <span class="mini">Detaylar için aşağı kaydırınız.</span>
+        <div class="ok"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Sayfa -->
+  <section id="sayfa2" class="sayfa sayfa2">
+    <div class="icerik kutu">
+      <h2 class="baslik">Düğün Bilgileri</h2>
+      <p><strong>Adres:</strong> Ezo Davet Salonu<br>
+      Denizköşkler, Dr. Sadık Ahmet Cd. No:35, 34315 Avcılar/İstanbul</p>
+      <p><strong>Tarih:</strong> 4 Ekim 2025 Cumartesi</p>
+      <p><strong>Saat:</strong> 19:00 - <strong>Nikah:</strong> 19:15</p>
+
+      <div class="butonlar">
+        <a class="btn yesil" target="_blank"
+           href="https://www.google.com/maps/search/?api=1&query=Ezo%20Davet%20Salonu%2C%20Denizk%C3%B6%C5%9Fkler%2C%20Dr.%20Sad%C4%B1k%20Ahmet%20Cd.%20No%3A35%2C%2034315%20Avc%C4%B1lar%2F%C4%B0stanbul">
+           Yol Tarifi
+        </a>
+      </div>
+
+      <div class="geri-sayim-kapsul">
+        <div class="geri-sayim-baslik">Düğüne kalan süre</div>
+        <div id="geriSayim" class="geri-sayim">Yükleniyor…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Sayfa -->
+  <section id="sayfa3" class="sayfa sayfa3">
+    <div class="icerik form-kapsul">
+      <h2 class="baslik">Katılım Bildirimi</h2>
+      <form id="katilimForm" action="https://formsubmit.co/tt16052025@gmail.com" method="POST" class="form">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="Ad Soyad" placeholder="Adınız Soyadınız" required>
+        <input type="number" name="Katılımcı Sayısı" placeholder="Katılımcı Sayısı" min="1" step="1" required>
+        <button type="submit" class="btn yesil">Gönder</button>
+      </form>
+      <div id="tesekkurMesaji" class="tesekkur" style="display:none;">
+        <p>Teşekkürler. Düğünde görüşürüz 🎉</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teşekkürler sayfası (ayrı dosya) -->
+  <template id="tesekkurler-template">
+    <div class="tesekkur-sayfasi">
+      <h2>Teşekkürler. Düğünde görüşürüz 🎉</h2>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

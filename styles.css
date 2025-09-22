@@ -1,0 +1,174 @@
+/* Genel yerleşim */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  scroll-behavior: smooth;
+}
+body {
+  color: #000;
+  font-family: Calibri, "Calibri", "Arial", sans-serif;
+}
+section.sayfa {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+.icerik {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* 1. sayfa: arkaplan blur + açık ton */
+.sayfa1 {
+  background-image: url('assets/ahlar-koprusu.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: none;
+}
+.sayfa1::before {
+  content: "";
+  position: absolute; inset: 0;
+  backdrop-filter: blur(4px);
+}
+.overlay.acik {
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0.55);
+}
+.isimler {
+  margin: 0 0 1rem 0;
+}
+.bold-italic {
+  font-family: "Times New Roman", Times, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 1.1;
+}
+.ampersand {
+  font-weight: 700;
+  font-style: italic;
+}
+.metin {
+  margin: 0 auto 0.75rem auto;
+  max-width: 780px;
+  font-size: clamp(16px, 2.4vw, 22px);
+}
+.italik { font-family: "Times New Roman", Times, serif; font-style: italic; }
+.aile {
+  margin: 0 auto 2rem auto;
+  font-size: clamp(14px, 2vw, 18px);
+  white-space: pre; /* 10 boşluğu koru */
+}
+.monospace-space { font-family: "Times New Roman", Times, serif; }
+.kaydir { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 3vh; }
+.mini { font-family: Calibri, "Arial", sans-serif; font-size: 0.9rem; }
+.ok {
+  width: 12px; height: 12px; border-right: 2px solid #000; border-bottom: 2px solid #000;
+  transform: rotate(45deg);
+  animation: asagi 1.2s infinite;
+}
+@keyframes asagi {
+  0% { transform: translateY(0) rotate(45deg); opacity: 0.4; }
+  50% { transform: translateY(6px) rotate(45deg); opacity: 1; }
+  100% { transform: translateY(0) rotate(45deg); opacity: 0.4; }
+}
+
+/* 2. sayfa: çerçeve arkaplanı net */
+.sayfa2 {
+  background-image: url('assets/cerceve.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.kutu {
+  background: rgba(255,255,255,0.85);
+  border-radius: 12px;
+  padding: 1.25rem;
+  backdrop-filter: saturate(120%);
+}
+.baslik {
+  margin-top: 0; margin-bottom: .75rem;
+  font-size: clamp(22px, 3.5vw, 36px);
+  font-family: "Times New Roman", Times, serif;
+  font-style: italic;
+}
+.butonlar { margin: 1rem 0; }
+.btn {
+  display: inline-block;
+  padding: .65rem 1.1rem;
+  border-radius: 8px;
+  border: none;
+  text-decoration: none;
+  font-weight: 600;
+  color: #fff;
+}
+.yesil { background: #2e8b57; } /* yeşil buton */
+.yesil:hover { filter: brightness(0.95); }
+
+.geri-sayim-kapsul { margin-top: .5rem; }
+.geri-sayim-baslik { margin-bottom: .35rem; font-weight: 700; }
+.geri-sayim {
+  display: grid;
+  grid-auto-flow: column;
+  gap: .75rem;
+  justify-content: center;
+  font-family: "Arial", sans-serif;
+  font-weight: 700;
+}
+.geri-sayim span { display: inline-block; background: #ffffff; padding: .5rem .7rem; border-radius: 6px; border: 1px solid #ddd; min-width: 70px; }
+
+/* 3. sayfa: isteme foto arkaplanı net; form küçük ve aşağıda */
+.sayfa3 {
+  background-image: url('assets/isteme.jpg');
+  background-size: cover;
+  background-position: center top;
+}
+.form-kapsul {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 2.5rem; /* sayfanın en aşağısına hizala */
+  width: min(560px, 92vw);
+  text-align: center;
+}
+.form-kapsul .baslik { margin-bottom: .6rem; }
+.form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .5rem;
+  margin: 0 auto;
+  width: min(420px, 90vw);
+  background: rgba(255,255,255,0.85);
+  padding: .75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,.06);
+}
+.form input {
+  padding: .55rem .65rem;
+  border-radius: 6px;
+  border: 1px solid #cfcfcf;
+  font-size: 0.95rem;
+}
+.form .btn { margin-top: .2rem; }
+.tesekkur {
+  margin-top: .75rem;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid #cfcfcf;
+  border-radius: 10px;
+  padding: .9rem 1rem;
+  width: min(420px, 90vw);
+  margin-left: auto; margin-right: auto;
+}
+
+/* Küçük ekran uyumu */
+@media (max-width: 420px) {
+  .bold-italic { font-size: clamp(32px, 8vw, 56px); }
+  .geri-sayim span { min-width: 56px; }
+}
